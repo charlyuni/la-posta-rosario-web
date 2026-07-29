@@ -1,0 +1,91 @@
+import { createClient } from "./supabase";
+import type { Article, Category, SiteConfig } from "./types";
+
+const ARTICLE_FIELDS =
+  "id, titulo, slug, bajada, cuerpo_html, imagen_portada, alt_imagen, categoria_id, barrio, autor, fuente_original_url, fuente_nombre, generado_por_ia, meta_title, meta_description, publicado_en, actualizado_en, categories ( nombre, slug, color )";
+
+export async function getSiteConfig(): Promise<SiteConfig> {
+  const supabase = createClient();
+  const { data } = await supabase.from("site_config").select("*").eq("id", 1).single();
+
+  return (
+    data ?? {
+      nombre_portal: "La Posta Rosario",
+      tagline: "Las noticias de Rosario, sin vueltas",
+      logo_url: null,
+      favicon_url: null,
+      color_tinta: "#15181A",
+      color_papel: "#EEF1EC",
+      color_acento: "#C9821E",
+      color_acento2: "#1F6F68",
+      color_urgente: "#B8371F",
+      email_contacto: null,
+      telefono_whatsapp: null,
+      direccion: null,
+      redes_json: {},
+      dominio: null,
+      analytics_id: null,
+    }
+  );
+}
+
+export async function getCategories(): Promise<Category[]> {
+  const supabase = createClient();
+  const { data } = await supabase.from("categories").select("*").order("orden");
+  return data ?? [];
+}
+
+export async function getLatestArticles(limit = 20): Promise<Article[]> {
+  const supabase = createClient();
+  const { data } = await supabase
+    .from("articles")
+    .select(ARTICLE_FIELDS)
+    .eq("estado", "publicado")
+    .order("publicado_en", { ascending: false })
+    .limit(limit);
+  return (data as unknown as Article[]) ?? [];
+}
+
+export async function getArticlesByCategory(categoriaSlug: string, limit = 20): Promise<Article[]> {
+  const supabase = createClient();
+  const { data: categoria } = await supabase
+    .from("categories")
+    .select("id")
+    .eq("slug", categoriaSlug)
+    .maybeSingle();
+  if (!categoria) return [];
+
+  const { data } = await supabase
+    .from("articles")
+    .select(ARTICLE_FIELDS)
+    .eq("estado", "publicado")
+    .eq("categoria_id", categoria.id)
+    .order("publicado_en", { ascending: false })
+    .limit(limit);
+  return (data as unknown as Article[]) ?? [];
+}
+
+export async function getArticleBySlug(slug: string): Promise<Article | null> {
+  const supabase = createClient();
+  const { data } = await supabase
+    .from("articles")
+    .select(ARTICLE_FIELDS)
+    .eq("estado", "publicado")
+    .eq("slug", slug)
+    .maybeSingle();
+  return (data as unknown as Article) ?? null;
+}
+
+export async function getRelatedArticles(article: Article, limit = 4): Promise<Article[]> {
+  if (!article.categoria_id) return [];
+  const supabase = createClient();
+  const { data } = await supabase
+    .from("articles")
+    .select(ARTICLE_FIELDS)
+    .eq("estado", "publicado")
+    .eq("categoria_id", article.categoria_id)
+    .neq("id", article.id)
+    .order("publicado_en", { ascending: false })
+    .limit(limit);
+  return (data as unknown as Article[]) ?? [];
+}
