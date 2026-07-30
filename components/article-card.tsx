@@ -2,28 +2,49 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Article } from "@/lib/types";
 
+function formatoCorto(fecha: string): string {
+  return new Date(fecha).toLocaleString("es-AR", {
+    day: "2-digit",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
 export default function ArticleCard({ article, destacada = false }: { article: Article; destacada?: boolean }) {
   const href = `/${article.categories?.slug ?? "nota"}/${article.slug}`;
+  const tagColor = article.categories?.color ?? "#1F6F68";
 
   return (
-    <article className="flex flex-col gap-2">
+    <article className="group flex flex-col gap-2">
       <Link href={href} className="focus-ring block no-underline">
         {article.imagen_portada && (
           <Image
             src={article.imagen_portada}
             alt={article.alt_imagen ?? ""}
-            width={destacada ? 800 : 400}
-            height={destacada ? 450 : 225}
-            className="mb-2 aspect-video w-full rounded object-cover"
+            width={destacada ? 900 : 380}
+            height={destacada ? 500 : 214}
+            className="mb-2.5 aspect-video w-full rounded-sm object-cover transition-opacity group-hover:opacity-90"
             priority={destacada}
           />
         )}
-        <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-wide text-acento2">
+        <span className="tag" style={{ backgroundColor: tagColor }}>
           {article.categories?.nombre}
-          {article.barrio && <span className="text-tinta/50">· {article.barrio}</span>}
+        </span>
+        <h2
+          className={`balance mt-1.5 font-display font-extrabold leading-tight tracking-tight text-tinta group-hover:underline ${
+            destacada ? "text-[2rem] sm:text-4xl" : "clamp-3 text-base"
+          }`}
+        >
+          {article.titulo}
+        </h2>
+        {article.bajada && destacada && (
+          <p className="clamp-2 mt-2 max-w-prose text-lg text-tinta/75">{article.bajada}</p>
+        )}
+        <p className="mt-1.5 font-mono text-[0.7rem] text-tinta/50">
+          {formatoCorto(article.publicado_en)}
+          {article.barrio && ` · ${article.barrio}`}
         </p>
-        <h2 className={`balance font-serif font-bold ${destacada ? "text-3xl" : "text-lg"}`}>{article.titulo}</h2>
-        {article.bajada && destacada && <p className="mt-1 max-w-prose text-tinta/80">{article.bajada}</p>}
       </Link>
     </article>
   );

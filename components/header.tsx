@@ -1,29 +1,43 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Category, SiteConfig } from "@/lib/types";
+import type { CSSProperties } from "react";
 
 export default function Header({ config, categories }: { config: SiteConfig; categories: Category[] }) {
   return (
-    <header className="border-b-2 border-tinta">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4">
-        <Link href="/" className="focus-ring flex items-center gap-3 no-underline">
-          {config.logo_url ? (
-            <Image src={config.logo_url} alt={config.nombre_portal} width={40} height={40} className="rounded" />
-          ) : null}
-          <span>
-            <span className="block font-serif text-2xl font-bold leading-none">{config.nombre_portal}</span>
-            <span className="block font-mono text-xs uppercase tracking-widest text-acento2">{config.tagline}</span>
-          </span>
-        </Link>
-
-        <nav aria-label="Secciones" className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
+    <header className="sticky top-0 z-40 bg-papel/95 backdrop-blur">
+      <div className="h-1 bg-urgente" />
+      <div className="border-b border-tinta/15">
+        <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
+          <Link href="/" className="focus-ring flex items-center gap-2.5 no-underline">
+            {config.logo_url ? (
+              <Image src={config.logo_url} alt={config.nombre_portal} width={36} height={36} className="rounded-sm" />
+            ) : null}
+            <span>
+              <span className="block font-display text-xl font-extrabold uppercase leading-none tracking-tight">
+                {config.nombre_portal}
+              </span>
+              <span className="hidden font-mono text-[0.65rem] uppercase tracking-widest text-tinta/50 sm:block">
+                {config.tagline}
+              </span>
+            </span>
+          </Link>
+        </div>
+      </div>
+      <nav aria-label="Secciones" className="border-b border-tinta/15">
+        <div className="mx-auto flex max-w-6xl gap-x-5 overflow-x-auto px-4 py-2 text-sm font-bold">
           {categories.map((c) => (
-            <Link key={c.id} href={`/${c.slug}`} className="focus-ring no-underline hover:underline">
+            <Link
+              key={c.id}
+              href={`/${c.slug}`}
+              style={{ "--c": c.color ?? "#1F6F68" } as CSSProperties}
+              className="focus-ring whitespace-nowrap border-b-2 border-transparent pb-1.5 no-underline transition-colors hover:border-[var(--c)] hover:text-[var(--c)]"
+            >
               {c.nombre}
             </Link>
           ))}
-        </nav>
-      </div>
+        </div>
+      </nav>
     </header>
   );
 }

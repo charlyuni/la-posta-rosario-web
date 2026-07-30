@@ -5,10 +5,11 @@ export default function Footer({ config }: { config: SiteConfig }) {
   const redes = config.redes_json ?? {};
 
   return (
-    <footer className="mt-16 border-t-2 border-tinta">
-      <div className="mx-auto flex max-w-5xl flex-col gap-8 px-4 py-10 sm:flex-row sm:justify-between">
+    <footer className="mt-16 border-t border-tinta/15">
+      <div className="h-1 bg-urgente" />
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 sm:flex-row sm:justify-between">
         <div>
-          <p className="font-serif text-xl font-bold">{config.nombre_portal}</p>
+          <p className="font-display text-xl font-extrabold uppercase tracking-tight">{config.nombre_portal}</p>
           <p className="mt-1 max-w-xs text-sm text-tinta/70">{config.tagline}</p>
           <ul className="mt-4 flex flex-col gap-1 text-sm">
             {config.email_contacto && (

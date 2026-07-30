@@ -15,7 +15,15 @@ const config: Config = {
         urgente: "var(--color-urgente)",
       },
       fontFamily: {
-        serif: ["Georgia", "Iowan Old Style", "Palatino Linotype", "serif"],
+        // Titulares grandes y directos, en sans bold — la referencia (tn.com.ar)
+        // usa este tipo de tipografía de alto impacto en vez de serif editorial.
+        display: [
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "Helvetica Neue",
+          "Arial",
+          "sans-serif",
+        ],
         mono: ["ui-monospace", "SF Mono", "Menlo", "Consolas", "monospace"],
       },
     },

@@ -74,11 +74,15 @@ export default async function ArticuloPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <header className="flex flex-col gap-3">
-        <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-wide text-acento2">
-          {article.categories?.nombre}
-          {article.barrio && <span className="text-tinta/50">· {article.barrio}</span>}
+        <p className="flex items-center gap-2">
+          <span className="tag" style={{ backgroundColor: article.categories?.color ?? "#1F6F68" }}>
+            {article.categories?.nombre}
+          </span>
+          {article.barrio && <span className="font-mono text-xs text-tinta/50">{article.barrio}</span>}
         </p>
-        <h1 className="balance font-serif text-4xl font-bold leading-tight">{article.titulo}</h1>
+        <h1 className="balance font-display text-4xl font-extrabold leading-tight tracking-tight">
+          {article.titulo}
+        </h1>
         {article.bajada && <p className="max-w-prose text-lg text-tinta/80">{article.bajada}</p>}
         <p className="font-mono text-xs text-tinta/50">
           Por {article.autor} · {new Date(article.publicado_en).toLocaleDateString("es-AR", {
@@ -123,7 +127,7 @@ export default async function ArticuloPage({
 
       {relacionadas.length > 0 && (
         <section aria-labelledby="relacionadas-heading" className="mt-8">
-          <h2 id="relacionadas-heading" className="mb-4 font-serif text-xl font-bold">
+          <h2 id="relacionadas-heading" className="mb-4 font-display text-xl font-extrabold uppercase tracking-tight">
             Te puede interesar
           </h2>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">

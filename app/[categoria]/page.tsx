@@ -32,13 +32,15 @@ export default async function CategoriaPage({ params }: { params: Promise<{ cate
 
   return (
     <div>
-      <h1 className="mb-1 font-serif text-3xl font-bold">{actual.nombre}</h1>
-      {actual.descripcion && <p className="mb-6 max-w-prose text-tinta/70">{actual.descripcion}</p>}
+      <div className="mb-6 border-b-2 pb-3" style={{ borderColor: actual.color ?? "#1F6F68" }}>
+        <h1 className="font-display text-3xl font-extrabold uppercase tracking-tight">{actual.nombre}</h1>
+        {actual.descripcion && <p className="mt-1 max-w-prose text-tinta/70">{actual.descripcion}</p>}
+      </div>
 
       {articles.length === 0 ? (
         <p className="text-tinta/70">Todavía no hay notas en esta sección.</p>
       ) : (
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {articles.map((a) => (
             <ArticleCard key={a.id} article={a} />
           ))}

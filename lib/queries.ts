@@ -6,7 +6,8 @@ const ARTICLE_FIELDS =
 
 export async function getSiteConfig(): Promise<SiteConfig> {
   const supabase = createClient();
-  const { data } = await supabase.from("site_config").select("*").eq("id", 1).single();
+  const { data, error } = await supabase.from("site_config").select("*").eq("id", 1).single();
+  if (error) console.error("getSiteConfig:", error.code, error.message);
 
   return (
     data ?? {
@@ -31,55 +32,60 @@ export async function getSiteConfig(): Promise<SiteConfig> {
 
 export async function getCategories(): Promise<Category[]> {
   const supabase = createClient();
-  const { data } = await supabase.from("categories").select("*").order("orden");
+  const { data, error } = await supabase.from("categories").select("*").order("orden");
+  if (error) console.error("getCategories:", error.code, error.message);
   return data ?? [];
 }
 
 export async function getLatestArticles(limit = 20): Promise<Article[]> {
   const supabase = createClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("articles")
     .select(ARTICLE_FIELDS)
     .eq("estado", "publicado")
     .order("publicado_en", { ascending: false })
     .limit(limit);
+  if (error) console.error("getLatestArticles:", error.code, error.message);
   return (data as unknown as Article[]) ?? [];
 }
 
 export async function getArticlesByCategory(categoriaSlug: string, limit = 20): Promise<Article[]> {
   const supabase = createClient();
-  const { data: categoria } = await supabase
+  const { data: categoria, error: categoriaError } = await supabase
     .from("categories")
     .select("id")
     .eq("slug", categoriaSlug)
     .maybeSingle();
+  if (categoriaError) console.error("getArticlesByCategory (categoria):", categoriaError.code, categoriaError.message);
   if (!categoria) return [];
 
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("articles")
     .select(ARTICLE_FIELDS)
     .eq("estado", "publicado")
     .eq("categoria_id", categoria.id)
     .order("publicado_en", { ascending: false })
     .limit(limit);
+  if (error) console.error("getArticlesByCategory:", error.code, error.message);
   return (data as unknown as Article[]) ?? [];
 }
 
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
   const supabase = createClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("articles")
     .select(ARTICLE_FIELDS)
     .eq("estado", "publicado")
     .eq("slug", slug)
     .maybeSingle();
+  if (error) console.error("getArticleBySlug:", error.code, error.message);
   return (data as unknown as Article) ?? null;
 }
 
 export async function getRelatedArticles(article: Article, limit = 4): Promise<Article[]> {
   if (!article.categoria_id) return [];
   const supabase = createClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("articles")
     .select(ARTICLE_FIELDS)
     .eq("estado", "publicado")
@@ -87,5 +93,6 @@ export async function getRelatedArticles(article: Article, limit = 4): Promise<A
     .neq("id", article.id)
     .order("publicado_en", { ascending: false })
     .limit(limit);
+  if (error) console.error("getRelatedArticles:", error.code, error.message);
   return (data as unknown as Article[]) ?? [];
 }
