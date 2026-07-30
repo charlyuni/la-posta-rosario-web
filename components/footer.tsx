@@ -5,9 +5,9 @@ export default function Footer({ config }: { config: SiteConfig }) {
   const redes = config.redes_json ?? {};
 
   return (
-    <footer className="mt-16 border-t border-tinta/15">
+    <footer className="mt-10 border-t border-tinta/15 sm:mt-16">
       <div className="h-1 bg-urgente" />
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 sm:flex-row sm:justify-between">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-3 py-8 sm:flex-row sm:justify-between sm:gap-8 sm:px-4 sm:py-10">
         <div>
           <p className="font-display text-xl font-extrabold uppercase tracking-tight">{config.nombre_portal}</p>
           <p className="mt-1 max-w-xs text-sm text-tinta/70">{config.tagline}</p>

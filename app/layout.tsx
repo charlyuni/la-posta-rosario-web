@@ -60,7 +60,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         />
         <SkipLink />
         <Header config={config} categories={categories} />
-        <main id="contenido" className="mx-auto max-w-5xl px-4 py-8">
+        <main id="contenido" className="mx-auto max-w-5xl px-3 py-5 sm:px-4 sm:py-8">
           {children}
         </main>
         <Footer config={config} />

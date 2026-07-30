@@ -12,9 +12,9 @@ export default function RankedList({ titulo, articulos }: { titulo: string; arti
         {articulos.map((a, i) => {
           const href = `/${a.categories?.slug ?? "nota"}/${a.slug}`;
           return (
-            <li key={a.id} className="flex items-start gap-3 py-3 first:pt-0">
-              <span className="font-display text-2xl font-black leading-none text-acento">{i + 1}</span>
-              <Link href={href} className="focus-ring group flex flex-1 items-start gap-3 no-underline">
+            <li key={a.id} className="flex items-start gap-2 py-2.5 first:pt-0 sm:gap-3 sm:py-3">
+              <span className="font-display text-xl font-black leading-none text-acento sm:text-2xl">{i + 1}</span>
+              <Link href={href} className="focus-ring group flex flex-1 items-start gap-2.5 no-underline sm:gap-3">
                 {a.imagen_portada && (
                   <Image
                     src={a.imagen_portada}

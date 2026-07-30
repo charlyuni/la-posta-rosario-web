@@ -8,18 +8,24 @@ export default function Header({ config, categories }: { config: SiteConfig; cat
   return (
     <header className="sticky top-0 z-40">
       <div className="border-b border-tinta/15 bg-papel">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-          <Link href="/" className="focus-ring flex items-center gap-2.5 no-underline">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
+          <Link href="/" className="focus-ring flex min-w-0 items-center gap-2 no-underline sm:gap-2.5">
             {config.logo_url ? (
-              <Image src={config.logo_url} alt={config.nombre_portal} width={38} height={38} className="rounded-sm" />
+              <Image
+                src={config.logo_url}
+                alt={config.nombre_portal}
+                width={32}
+                height={32}
+                className="shrink-0 rounded-sm sm:size-[38px]"
+              />
             ) : null}
-            <span className="font-display text-2xl font-black uppercase leading-none tracking-tight text-tinta">
+            <span className="truncate font-display text-base font-black uppercase leading-none tracking-tight text-tinta sm:text-2xl">
               {config.nombre_portal}
             </span>
           </Link>
 
-          <div className="flex items-center gap-3">
-            <span className="hidden font-mono text-xs text-tinta/50 sm:block">
+          <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+            <span className="hidden font-mono text-xs text-tinta/50 md:block">
               {new Date().toLocaleDateString("es-AR", { weekday: "short", day: "2-digit", month: "2-digit" })}
             </span>
             {redes.twitter && (
@@ -49,12 +55,12 @@ export default function Header({ config, categories }: { config: SiteConfig; cat
       </div>
 
       <nav aria-label="Secciones" className="bg-acento">
-        <div className="mx-auto flex max-w-6xl items-center gap-x-6 overflow-x-auto px-4 py-2.5">
+        <div className="mx-auto flex max-w-6xl items-center gap-x-4 overflow-x-auto px-3 py-2 sm:gap-x-6 sm:px-4 sm:py-2.5">
           {categories.map((c) => (
             <Link
               key={c.id}
               href={`/${c.slug}`}
-              className="focus-ring whitespace-nowrap text-sm font-extrabold uppercase tracking-wide text-white no-underline hover:underline hover:underline-offset-4"
+              className="focus-ring shrink-0 whitespace-nowrap text-xs font-extrabold uppercase tracking-wide text-white no-underline hover:underline hover:underline-offset-4 sm:text-sm"
             >
               {c.nombre}
             </Link>

@@ -33,13 +33,13 @@ export default function ArticleCard({ article, destacada = false }: { article: A
         </span>
         <h2
           className={`balance mt-1.5 font-display font-black leading-[1.08] tracking-tight text-tinta group-hover:underline ${
-            destacada ? "text-[2.1rem] sm:text-[2.6rem]" : "clamp-3 text-base"
+            destacada ? "text-2xl sm:text-3xl lg:text-[2.6rem]" : "clamp-3 text-base"
           }`}
         >
           {article.titulo}
         </h2>
         {article.bajada && destacada && (
-          <p className="clamp-2 mt-2 max-w-prose text-lg text-tinta/75">{article.bajada}</p>
+          <p className="clamp-2 mt-2 max-w-prose text-base text-tinta/75 sm:text-lg">{article.bajada}</p>
         )}
         <p className="mt-1 font-mono text-[0.7rem] uppercase tracking-wide text-tinta/50">
           Por {article.autor}

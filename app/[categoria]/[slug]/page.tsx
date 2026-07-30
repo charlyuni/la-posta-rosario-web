@@ -80,10 +80,10 @@ export default async function ArticuloPage({
           </span>
           {article.barrio && <span className="font-mono text-xs text-tinta/50">{article.barrio}</span>}
         </p>
-        <h1 className="balance font-display text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl">
+        <h1 className="balance font-display text-2xl font-black leading-[1.08] tracking-tight sm:text-4xl lg:text-5xl">
           {article.titulo}
         </h1>
-        {article.bajada && <p className="max-w-prose text-lg text-tinta/80">{article.bajada}</p>}
+        {article.bajada && <p className="max-w-prose text-base text-tinta/80 sm:text-lg">{article.bajada}</p>}
         <p className="font-mono text-xs text-tinta/50">
           Por {article.autor} · {new Date(article.publicado_en).toLocaleDateString("es-AR", {
             day: "numeric",
@@ -127,10 +127,10 @@ export default async function ArticuloPage({
 
       {relacionadas.length > 0 && (
         <section aria-labelledby="relacionadas-heading" className="mt-8">
-          <h2 id="relacionadas-heading" className="mb-4 font-display text-xl font-extrabold uppercase tracking-tight">
+          <h2 id="relacionadas-heading" className="mb-4 font-display text-lg font-black uppercase tracking-tight sm:text-xl">
             Te puede interesar
           </h2>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-x-6">
             {relacionadas.map((a) => (
               <ArticleCard key={a.id} article={a} />
             ))}

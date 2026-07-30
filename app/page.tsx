@@ -28,24 +28,24 @@ export default async function HomePage() {
   );
 
   return (
-    <div className="flex flex-col gap-14">
-      <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-10 sm:gap-14">
+      <div className="flex flex-col gap-5 sm:gap-6">
         {esUltimoMomento && <BreakingBanner article={destacada} />}
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
           <div className="lg:col-span-2">
             <ArticleCard article={destacada} destacada />
           </div>
 
           {sidebar.length > 0 && (
-            <div className="border-t border-tinta/15 pt-4 lg:col-span-1 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+            <div className="border-t border-tinta/15 pt-5 lg:col-span-1 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
               <RankedList titulo="Lo último" articulos={sidebar} />
             </div>
           )}
         </div>
 
         {grilla.length > 0 && (
-          <div className="grid grid-cols-1 gap-x-6 gap-y-9 border-t border-tinta/15 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-7 border-t border-tinta/15 pt-6 sm:gap-x-6 sm:gap-y-9 sm:pt-8 lg:grid-cols-4">
             {grilla.map((a) => (
               <ArticleCard key={a.id} article={a} />
             ))}
