@@ -2,6 +2,7 @@ import { getLatestArticles, getCategories, getArticlesByCategory } from "@/lib/q
 import ArticleCard from "@/components/article-card";
 import SectionRow from "@/components/section-row";
 import BreakingBanner from "@/components/breaking-banner";
+import RankedList from "@/components/ranked-list";
 
 export const revalidate = 60;
 
@@ -37,18 +38,14 @@ export default async function HomePage() {
           </div>
 
           {sidebar.length > 0 && (
-            <div className="flex flex-col divide-y divide-tinta/10 border-t border-tinta/15 pt-4 lg:col-span-1 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-              {sidebar.map((a) => (
-                <div key={a.id} className="py-3.5 first:pt-0">
-                  <ArticleCard article={a} />
-                </div>
-              ))}
+            <div className="border-t border-tinta/15 pt-4 lg:col-span-1 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+              <RankedList titulo="Lo último" articulos={sidebar} />
             </div>
           )}
         </div>
 
         {grilla.length > 0 && (
-          <div className="grid grid-cols-1 gap-8 border-t border-tinta/15 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-9 border-t border-tinta/15 pt-8 sm:grid-cols-2 lg:grid-cols-4">
             {grilla.map((a) => (
               <ArticleCard key={a.id} article={a} />
             ))}

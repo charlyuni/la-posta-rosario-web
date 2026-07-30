@@ -80,7 +80,7 @@ export default async function ArticuloPage({
           </span>
           {article.barrio && <span className="font-mono text-xs text-tinta/50">{article.barrio}</span>}
         </p>
-        <h1 className="balance font-display text-4xl font-extrabold leading-tight tracking-tight">
+        <h1 className="balance font-display text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl">
           {article.titulo}
         </h1>
         {article.bajada && <p className="max-w-prose text-lg text-tinta/80">{article.bajada}</p>}

@@ -63,16 +63,18 @@ a {
   overflow: hidden;
 }
 
-/* Pastilla de categoría — el color sale de categories.color (inline style) */
+/* Etiqueta de categoría — el color sale de categories.color (inline style).
+   Rectangular y sólida a propósito, no una pastilla redondeada: es el
+   lenguaje de etiquetado de los portales de referencia (rosario3, tn). */
 .tag {
   display: inline-flex;
   align-items: center;
-  padding: 0.15rem 0.55rem;
-  border-radius: 3px;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   color: #fff;
 }

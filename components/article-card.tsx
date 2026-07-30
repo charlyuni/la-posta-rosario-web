@@ -16,7 +16,7 @@ export default function ArticleCard({ article, destacada = false }: { article: A
   const tagColor = article.categories?.color ?? "#1F6F68";
 
   return (
-    <article className="group flex flex-col gap-2">
+    <article className="group flex flex-col gap-1.5">
       <Link href={href} className="focus-ring block no-underline">
         {article.imagen_portada && (
           <Image
@@ -24,7 +24,7 @@ export default function ArticleCard({ article, destacada = false }: { article: A
             alt={article.alt_imagen ?? ""}
             width={destacada ? 900 : 380}
             height={destacada ? 500 : 214}
-            className="mb-2.5 aspect-video w-full rounded-sm object-cover transition-opacity group-hover:opacity-90"
+            className="mb-2.5 aspect-video w-full object-cover transition-opacity group-hover:opacity-90"
             priority={destacada}
           />
         )}
@@ -32,8 +32,8 @@ export default function ArticleCard({ article, destacada = false }: { article: A
           {article.categories?.nombre}
         </span>
         <h2
-          className={`balance mt-1.5 font-display font-extrabold leading-tight tracking-tight text-tinta group-hover:underline ${
-            destacada ? "text-[2rem] sm:text-4xl" : "clamp-3 text-base"
+          className={`balance mt-1.5 font-display font-black leading-[1.08] tracking-tight text-tinta group-hover:underline ${
+            destacada ? "text-[2.1rem] sm:text-[2.6rem]" : "clamp-3 text-base"
           }`}
         >
           {article.titulo}
@@ -41,7 +41,9 @@ export default function ArticleCard({ article, destacada = false }: { article: A
         {article.bajada && destacada && (
           <p className="clamp-2 mt-2 max-w-prose text-lg text-tinta/75">{article.bajada}</p>
         )}
-        <p className="mt-1.5 font-mono text-[0.7rem] text-tinta/50">
+        <p className="mt-1 font-mono text-[0.7rem] uppercase tracking-wide text-tinta/50">
+          Por {article.autor}
+          {" · "}
           {formatoCorto(article.publicado_en)}
           {article.barrio && ` · ${article.barrio}`}
         </p>
