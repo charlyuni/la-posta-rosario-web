@@ -1,6 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Category, SiteConfig } from "@/lib/types";
+import SiteName from "./site-name";
 
 export default function Header({ config, categories }: { config: SiteConfig; categories: Category[] }) {
   const redes = config.redes_json ?? {};
@@ -10,18 +10,10 @@ export default function Header({ config, categories }: { config: SiteConfig; cat
       <div className="border-b border-tinta/15 bg-papel">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
           <Link href="/" className="focus-ring flex min-w-0 items-center gap-2 no-underline sm:gap-2.5">
-            {config.logo_url ? (
-              <Image
-                src={config.logo_url}
-                alt={config.nombre_portal}
-                width={32}
-                height={32}
-                className="shrink-0 rounded-sm sm:size-[38px]"
-              />
-            ) : null}
-            <span className="truncate font-display text-base font-black uppercase leading-none tracking-tight text-tinta sm:text-2xl">
-              {config.nombre_portal}
-            </span>
+            <SiteName
+              nombre={config.nombre_portal}
+              className="truncate font-display text-base font-black uppercase leading-none tracking-tight text-tinta sm:text-2xl"
+            />
           </Link>
 
           <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
