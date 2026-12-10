@@ -4,6 +4,7 @@ import { getSiteConfig, getCategories } from "@/lib/queries";
 import SkipLink from "@/components/skip-link";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import MetaPixel from "@/components/meta-pixel";
 
 export const revalidate = 60;
 
@@ -25,6 +26,8 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       site: config.redes_json?.twitter,
     },
+    // Verificación de dominio de Meta (se carga desde el panel → Conexión Meta)
+    other: config.meta_verificacion_dominio ? { "facebook-domain-verification": config.meta_verificacion_dominio } : undefined,
   };
 }
 
@@ -64,6 +67,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {children}
         </main>
         <Footer config={config} />
+        {config.meta_pixel_id && <MetaPixel pixelId={config.meta_pixel_id} />}
       </body>
     </html>
   );

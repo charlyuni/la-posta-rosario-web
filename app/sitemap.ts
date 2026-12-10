@@ -20,5 +20,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.9,
   }));
 
-  return [...home, ...categoryEntries, ...articleEntries];
+  const legales: MetadataRoute.Sitemap = ["quienes-somos", "privacidad", "terminos"].map((p) => ({
+    url: `${siteUrl}/${p}`,
+    changeFrequency: "yearly",
+    priority: 0.2,
+  }));
+
+  return [...home, ...categoryEntries, ...articleEntries, ...legales];
 }
