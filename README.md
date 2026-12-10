@@ -67,3 +67,7 @@ Todo se configura desde el panel (`/admin/meta` en el CMS), sin tocar código:
   Configuración.
 
 Requiere haber corrido la migración `0002_meta_whatsapp_pauta.sql` del CMS.
+
+## Cambiar de proyecto Supabase
+
+Actualizar en Vercel `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` (publishable key del proyecto nuevo) y volver a desplegar: las variables `NEXT_PUBLIC_*` se fijan en el build.
