@@ -14,6 +14,13 @@ export interface SiteConfig {
   redes_json: { twitter?: string; instagram?: string; facebook?: string };
   dominio: string | null;
   analytics_id: string | null;
+  meta_verificacion_dominio?: string | null;
+  meta_pixel_id?: string | null;
+  whatsapp_alta_activa?: boolean;
+  razon_social?: string | null;
+  cuit?: string | null;
+  director_responsable?: string | null;
+  registro_dnda?: string | null;
 }
 
 export interface Category {

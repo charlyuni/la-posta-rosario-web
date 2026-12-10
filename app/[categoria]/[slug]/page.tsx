@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { getArticleBySlug, getRelatedArticles, getSiteConfig } from "@/lib/queries";
 import ArticleCard from "@/components/article-card";
 import ShareButtons from "@/components/share-buttons";
+import WhatsAppSignup from "@/components/whatsapp-signup";
 
 export const revalidate = 60;
 
@@ -123,6 +124,12 @@ export default async function ArticuloPage({
             </>
           )}
         </p>
+      )}
+
+      {config.whatsapp_alta_activa !== false && (
+        <div className="max-w-prose">
+          <WhatsAppSignup variante="nota" />
+        </div>
       )}
 
       {relacionadas.length > 0 && (

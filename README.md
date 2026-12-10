@@ -25,7 +25,7 @@ lib/queries.ts          Toda la lectura de datos (solo notas `publicado`)
 ## Setup
 
 ```bash
-cp .env.example .env.local   # ya apunta al proyecto Supabase compartido
+cp .env.example .env.local   # completar con la URL y la clave anónima de Supabase
 npm install
 npm run dev   # http://localhost:3000
 ```
@@ -49,3 +49,21 @@ canonical, sitemap, RSS y JSON-LD).
 - Sitemap dinámico, RSS, Open Graph/Twitter Card por nota.
 - Títulos pensados para Google Discover (70–95 caracteres, entidad
   reconocible) — se valida en el editor del CMS.
+
+## Meta y WhatsApp
+
+Todo se configura desde el panel (`/admin/meta` en el CMS), sin tocar código:
+
+- **Verificación de dominio de Meta**: el código se inserta como
+  `<meta name="facebook-domain-verification">` en todas las páginas.
+- **Meta Pixel**: si hay ID cargado, mide PageView en todo el sitio
+  (`components/meta-pixel.tsx`).
+- **Alta a WhatsApp**: formulario en el pie y al final de cada nota
+  (`components/whatsapp-signup.tsx`). Llama a la función `suscribir_whatsapp`
+  de la base, que valida el teléfono y guarda el texto y la fecha del
+  consentimiento. Se apaga desde el panel.
+- **Páginas legales**: `/quienes-somos`, `/privacidad` y `/terminos`. Los datos
+  del titular (razón social, CUIT, director) se muestran solo si se cargan en
+  Configuración.
+
+Requiere haber corrido la migración `0002_meta_whatsapp_pauta.sql` del CMS.

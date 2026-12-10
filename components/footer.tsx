@@ -1,5 +1,6 @@
 import type { SiteConfig } from "@/lib/types";
 import NewsletterForm from "./newsletter-form";
+import WhatsAppSignup from "./whatsapp-signup";
 import SiteName from "./site-name";
 
 export default function Footer({ config }: { config: SiteConfig }) {
@@ -42,6 +43,13 @@ export default function Footer({ config }: { config: SiteConfig }) {
                 </a>
               </li>
             )}
+            {redes.facebook && (
+              <li>
+                <a href={redes.facebook.startsWith("http") ? redes.facebook : `https://facebook.com/${redes.facebook}`} target="_blank" rel="noreferrer">
+                  Facebook
+                </a>
+              </li>
+            )}
             {redes.instagram && (
               <li>
                 <a
@@ -56,7 +64,18 @@ export default function Footer({ config }: { config: SiteConfig }) {
           </ul>
         </div>
 
-        <NewsletterForm />
+        <div className="flex flex-col gap-6">
+          {config.whatsapp_alta_activa !== false && <WhatsAppSignup />}
+          <NewsletterForm />
+        </div>
+      </div>
+      <div className="mx-auto flex max-w-6xl flex-wrap gap-x-4 gap-y-1 border-t border-tinta/10 px-3 py-4 text-xs text-tinta/60 sm:px-4">
+        <a href="/quienes-somos">Quiénes somos</a>
+        <a href="/privacidad">Privacidad</a>
+        <a href="/terminos">Términos de uso</a>
+        <span>
+          © {new Date().getFullYear()} {config.razon_social ? `${config.nombre_portal} · ${config.razon_social}` : config.nombre_portal}
+        </span>
       </div>
     </footer>
   );
