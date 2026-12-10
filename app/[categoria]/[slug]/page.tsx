@@ -18,6 +18,8 @@ export async function generateMetadata({
   if (!article) return {};
 
   const titulo = article.meta_title || article.titulo;
+  // Para compartir se prefiere la placa con el titular
+  const imagenSocial = article.imagen_redes || article.imagen_portada;
   const descripcion = article.meta_description || article.bajada || undefined;
 
   return {
@@ -28,14 +30,14 @@ export async function generateMetadata({
       type: "article",
       title: titulo,
       description: descripcion,
-      images: article.imagen_portada ? [{ url: article.imagen_portada }] : undefined,
+      images: imagenSocial ? [{ url: imagenSocial }] : undefined,
       publishedTime: article.publicado_en,
     },
     twitter: {
       card: "summary_large_image",
       title: titulo,
       description: descripcion,
-      images: article.imagen_portada ? [article.imagen_portada] : undefined,
+      images: imagenSocial ? [imagenSocial] : undefined,
     },
   };
 }
@@ -104,6 +106,9 @@ export default async function ArticuloPage({
           priority
           className="aspect-video w-full rounded object-cover"
         />
+      )}
+      {article.imagen_portada && article.credito_imagen && (
+        <p className="-mt-4 text-xs text-tinta/60">{article.credito_imagen}</p>
       )}
 
       <div

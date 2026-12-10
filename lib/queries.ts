@@ -79,7 +79,16 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
     .eq("slug", slug)
     .maybeSingle();
   if (error) console.error("getArticleBySlug:", error.code, error.message);
-  return (data as unknown as Article) ?? null;
+  if (!data) return null;
+  const article = data as unknown as Article;
+  // Crédito de la imagen y placa para redes (columnas de la migración 0005; si
+  // todavía no se corrió, la nota se muestra igual sin ellas).
+  const { data: extra } = await supabase
+    .from("articles")
+    .select("credito_imagen, imagen_redes")
+    .eq("id", article.id)
+    .maybeSingle();
+  return { ...article, credito_imagen: extra?.credito_imagen ?? null, imagen_redes: extra?.imagen_redes ?? null };
 }
 
 export async function getRelatedArticles(article: Article, limit = 4): Promise<Article[]> {

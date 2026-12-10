@@ -40,6 +40,8 @@ export interface Article {
   cuerpo_html: string;
   imagen_portada: string | null;
   alt_imagen: string | null;
+  credito_imagen?: string | null;
+  imagen_redes?: string | null;
   categoria_id: string | null;
   barrio: string | null;
   autor: string;
