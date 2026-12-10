@@ -88,7 +88,14 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
     .select("credito_imagen, imagen_redes")
     .eq("id", article.id)
     .maybeSingle();
-  return { ...article, credito_imagen: extra?.credito_imagen ?? null, imagen_redes: extra?.imagen_redes ?? null };
+  // Si la nota cita o no al medio de origen (migración 0006)
+  const { data: fuente } = await supabase.from("articles").select("mostrar_fuente").eq("id", article.id).maybeSingle();
+  return {
+    ...article,
+    credito_imagen: extra?.credito_imagen ?? null,
+    imagen_redes: extra?.imagen_redes ?? null,
+    mostrar_fuente: fuente?.mostrar_fuente ?? true,
+  };
 }
 
 export async function getRelatedArticles(article: Article, limit = 4): Promise<Article[]> {

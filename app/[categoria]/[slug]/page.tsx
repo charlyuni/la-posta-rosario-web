@@ -116,7 +116,7 @@ export default async function ArticuloPage({
         dangerouslySetInnerHTML={{ __html: article.cuerpo_html }}
       />
 
-      {article.fuente_nombre && (
+      {article.fuente_nombre && article.mostrar_fuente !== false && (
         <p className="rounded border border-acento2/30 bg-acento2/5 p-3 text-sm">
           Esta nota fue elaborada a partir de información de <strong>{article.fuente_nombre}</strong>.
           {article.fuente_original_url && (

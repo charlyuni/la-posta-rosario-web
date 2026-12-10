@@ -47,6 +47,7 @@ export interface Article {
   autor: string;
   fuente_original_url: string | null;
   fuente_nombre: string | null;
+  mostrar_fuente?: boolean | null;
   generado_por_ia: boolean;
   meta_title: string | null;
   meta_description: string | null;
